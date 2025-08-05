@@ -42,6 +42,10 @@ namespace TimescaleApi.Controllers
             if (file == null || file.Length == 0)
                 return BadRequest("File is not selected");
 
+            var fileExtension = Path.GetExtension(file.FileName).ToLowerInvariant();
+            if (fileExtension != ".csv")
+                return BadRequest("Only files with the extension are allowed.csv");
+
             List<string> files = new List<string>();
 
             using (var readfile = new StreamReader(file.OpenReadStream(),Encoding.UTF8))
